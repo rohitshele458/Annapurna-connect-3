@@ -1,0 +1,162 @@
+{
+  "version": 3,
+  "pages404": true,
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/api/deliveries/[id]/location",
+      "regex": "^/api/deliveries/([^/]+?)/location(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/deliveries/(?<nxtPid>[^/]+?)/location(?:/)?$"
+    },
+    {
+      "page": "/api/deliveries/[id]/simulate",
+      "regex": "^/api/deliveries/([^/]+?)/simulate(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/deliveries/(?<nxtPid>[^/]+?)/simulate(?:/)?$"
+    },
+    {
+      "page": "/api/deliveries/[id]/status",
+      "regex": "^/api/deliveries/([^/]+?)/status(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/deliveries/(?<nxtPid>[^/]+?)/status(?:/)?$"
+    },
+    {
+      "page": "/api/deliveries/[id]/stream",
+      "regex": "^/api/deliveries/([^/]+?)/stream(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/deliveries/(?<nxtPid>[^/]+?)/stream(?:/)?$"
+    },
+    {
+      "page": "/api/food-listings/[id]/claim",
+      "regex": "^/api/food\\-listings/([^/]+?)/claim(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/food\\-listings/(?<nxtPid>[^/]+?)/claim(?:/)?$"
+    },
+    {
+      "page": "/api/food-listings/[id]/impact",
+      "regex": "^/api/food\\-listings/([^/]+?)/impact(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/food\\-listings/(?<nxtPid>[^/]+?)/impact(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/dashboard/delivery",
+      "regex": "^/dashboard/delivery(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/delivery(?:/)?$"
+    },
+    {
+      "page": "/dashboard/mess",
+      "regex": "^/dashboard/mess(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/mess(?:/)?$"
+    },
+    {
+      "page": "/dashboard/ngo",
+      "regex": "^/dashboard/ngo(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/ngo(?:/)?$"
+    },
+    {
+      "page": "/login/delivery",
+      "regex": "^/login/delivery(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/login/delivery(?:/)?$"
+    },
+    {
+      "page": "/login/mess",
+      "regex": "^/login/mess(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/login/mess(?:/)?$"
+    },
+    {
+      "page": "/login/ngo",
+      "regex": "^/login/ngo(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/login/ngo(?:/)?$"
+    },
+    {
+      "page": "/post",
+      "regex": "^/post(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/post(?:/)?$"
+    },
+    {
+      "page": "/privacy",
+      "regex": "^/privacy(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/privacy(?:/)?$"
+    },
+    {
+      "page": "/register",
+      "regex": "^/register(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/register(?:/)?$"
+    },
+    {
+      "page": "/terms",
+      "regex": "^/terms(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/terms(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSuffix": ".prefetch.rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments"
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "..\\node_modules\\next\\dist\\client\\index.js -> ../pages/_app": {
+    "id": 5139,
+    "files": [
+      "static/chunks/139.7a5a8e93a21948c1.js"
+    ]
+  },
+  "..\\node_modules\\next\\dist\\client\\index.js -> ../pages/_error": {
+    "id": 1646,
+    "files": [
+      "static/chunks/646.f342b7cffc01feb0.js"
+    ]
+  },
+  "components\\LiveRescueMap.tsx -> ./LiveRescueMapInner": {
+    "id": 7306,
+    "files": [
+      "static/css/1de76be520b4de19.css",
+      "static/chunks/d0deef33.cac6acee3fffe7af.js",
+      "static/chunks/306.054d2b23ffe5828d.js"
+    ]
+  },
+  "components\\LiveTrackingMap.tsx -> ./LiveTrackingMapInner": {
+    "id": 9050,
+    "files": [
+      "static/css/1de76be520b4de19.css",
+      "static/chunks/d0deef33.cac6acee3fffe7af.js",
+      "static/chunks/50.c527d1b382119a5c.js"
+    ]
+  }
+}

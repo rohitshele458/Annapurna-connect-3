@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String        @id @default(cuid())
+  email            String        @unique
+  passwordHash     String
+  name             String
+  role             String        // "MESS" | "NGO" | "DELIVERY"
+  organizationName String
+  supplierType     String?       // "Mess" | "Canteen" | "Restaurant" | "Cafe" | "Banquet Kitchen" | "Corporate Dining" | "Other Bulk Kitchen"
+  location         String
+  zone             String
+  latitude         Float?
+  longitude        Float?
+  phone            String
+  vehicleInfo      String?
+  createdAt        DateTime      @default(now())
+
+  postedListings   FoodListing[] @relation("PostedByMess")
+  claimedListings  FoodListing[] @relation("ClaimedByNgo")
+  deliveries       Delivery[]    @relation("AssignedRider")
+}
+
+model FoodListing {
+  id                String    @id @default(cuid())
+  title             String
+  description       String?
+  servings          Int
+  estimatedKg       Float
+  dietaryTag        String    // "Veg" | "Vegan" | "Jain"
+  allergenNotes     String?
+  messName          String
+  supplierType      String    @default("Mess")
+  pickupLocation    String
+  zone              String
+  latitude          Float?
+  longitude         Float?
+  distanceKm        Float     @default(1.2)
+  imageUrl          String?
+  pickupQrToken     String    @unique
+  qrVerifiedAt      DateTime?
+  preparedAt        DateTime
+  shelfLifeMinutes  Int
+  expiresAt         DateTime
+  status            String    @default("AVAILABLE") // "AVAILABLE" | "CLAIMED" | "IN_TRANSIT" | "DELIVERED" | "EXPIRED"
+  claimNotes        String?
+  impactMealsLogged Int?
+  impactNotes       String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  messId            String
+  mess              User      @relation("PostedByMess", fields: [messId], references: [id])
+
+  claimedByNgoId    String?
+  claimedByNgo      User?     @relation("ClaimedByNgo", fields: [claimedByNgoId], references: [id])
+  claimedAt         DateTime?
+
+  delivery          Delivery?
+}
+
+model Delivery {
+  id                 String         @id @default(cuid())
+  foodListingId      String         @unique
+  foodListing        FoodListing    @relation(fields: [foodListingId], references: [id], onDelete: Cascade)
+
+  riderId            String?
+  rider              User?          @relation("AssignedRider", fields: [riderId], references: [id])
+
+  pickupMode         String         @default("DELIVERY_PARTNER") // "DELIVERY_PARTNER" | "NGO_SELF_PICKUP"
+  status             String         @default("ASSIGNED") // "ASSIGNED" | "ARRIVED_PICKUP" | "PICKED_UP" | "IN_TRANSIT" | "ARRIVED_DROP" | "DELIVERED"
+  qrVerified         Boolean        @default(false)
+  verificationMethod String?        // "QR_SCAN" | "MANUAL_CODE" | "OTP" | "STATUS_BUTTON"
+  pickupOtp          String?
+  pickupLatitude     Float?
+  pickupLongitude    Float?
+  dropoffLatitude    Float?
+  dropoffLongitude   Float?
+  dropoffLocation    String
+  dropoffOrgName     String
+  routeDistanceKm    Float          @default(2.4)
+  etaMinutes         Int            @default(18)
+  assignedAt         DateTime       @default(now())
+  arrivedPickupAt    DateTime?
+  pickedUpAt         DateTime?
+  arrivedDropAt      DateTime?
+  deliveredAt        DateTime?
+  notes              String?
+
+  riderLocation      RiderLocation?
+}
+
+model RiderLocation {
+  id         String   @id @default(cuid())
+  deliveryId String   @unique
+  delivery   Delivery @relation(fields: [deliveryId], references: [id], onDelete: Cascade)
+  riderId    String?
+  lat        Float
+  lng        Float
+  heading    Float    @default(0)
+  speed      Float    @default(0)
+  timestamp  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("rider_locations")
+}
